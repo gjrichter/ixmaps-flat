@@ -147,16 +147,17 @@ window.ixmaps.data = window.ixmaps.data || {};
                 if (isNumeric) {
                     let numericValues = values.map(__scanValue).filter((x) => !isNaN(x));
                     facet.type = "numeric";
-                    var sum = 0;
                     var min = Number.MAX_VALUE;
                     var max = (-Number.MAX_VALUE);
                     var sum = 0;
                     values.map(function (x) {
                         x = __scanValue(x);
                         if (!isNaN(x)) {
-                            min = Math.min(min, x || min);
-                            max = Math.max(max, x || max);
-                            sum += x || 0;
+                            // not `x || min`: 0 is a real value (it was skipped, so a minimum
+                            // or maximum of 0 was reported as the next value)
+                            min = Math.min(min, x);
+                            max = Math.max(max, x);
+                            sum += x;
                         }
                         return (x);
                     });
