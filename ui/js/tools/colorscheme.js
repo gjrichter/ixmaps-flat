@@ -196,6 +196,11 @@ function _circ_createColorScheme(cc1, cc2, nSteps, nParam1, nParam2 ){
 		 cc1 == "Magma" ){
 		return _circ_createSequentialPaletteColorScheme("magma",nSteps);
 	}
+	if ( cc1 == "batlow" ||
+		 cc1 == "BATLOW" ||
+		 cc1 == "Batlow" ){
+		return _circ_createSequentialPaletteColorScheme("batlow",nSteps);
+	}
 	nSteps = Number(nSteps);
 
 	if ( nSteps < 2 ){
@@ -1203,10 +1208,20 @@ var __magmaColors = new Array(
 	'#FD9266', '#FEA36F', '#FEB27A', '#FEC185', '#FECF92', '#FDE0A1', '#FCEEB0', '#FCFDBF'
 	);
 
+// batlow: Fabio Crameri's scientific colour map (https://www.fabiocrameri.ch/colourmaps/, MIT,
+// via cmcrameri), 32 stops resampled evenly from its 256-stop table
+var __batlowColors = new Array(
+	'#011959', '#08265B', '#0D315D', '#0F3B5F', '#114460', '#144C62', '#175362', '#1C5B62',
+	'#246160', '#2D675D', '#386C58', '#457051', '#51744A', '#5E7843', '#6C7C3C', '#7A8035',
+	'#89842F', '#99882C', '#A98C2C', '#B98F32', '#C9923C', '#D79448', '#E49756', '#EF9C67',
+	'#F7A17A', '#FBA78D', '#FDADA0', '#FDB3B2', '#FDB9C3', '#FCBFD5', '#FBC6E7', '#FACCFA'
+	);
+
 var __sequentialPaletteA = new Array();
 __sequentialPaletteA["viridis"] = __viridisColors;
 __sequentialPaletteA["plasma"] = __plasmaColors;
 __sequentialPaletteA["magma"] = __magmaColors;
+__sequentialPaletteA["batlow"] = __batlowColors;
 
 function _circ_lerpHexColor(cc1,cc2,nFrac){
 	var hh = "0123456789abcdef";

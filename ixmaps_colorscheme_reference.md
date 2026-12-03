@@ -171,7 +171,14 @@ the creators.
 colorscheme: ["9", "viridis"]   // 9-class viridis, dark purple → teal → yellow
 colorscheme: ["9", "plasma"]    // 9-class plasma, indigo → magenta → yellow
 colorscheme: ["9", "magma"]     // 9-class magma, black → purple/red → pale yellow
+colorscheme: ["9", "batlow"]    // 9-class batlow, dark blue → green → orange → pink
 ```
+
+**`batlow`** (Fabio Crameri's *Scientific colour maps*, https://www.fabiocrameri.ch/colourmaps/) works
+the same way: a 32-stop table resampled evenly from its official 256-stop data (as packaged in
+cmcrameri, MIT licence, © 2020 Fabio Crameri), through `_circ_createSequentialPaletteColorScheme`.
+It is perceptually uniform and readable with colour-vision deficiencies and in greyscale; spellings
+`batlow` / `BATLOW` / `Batlow`. ixmaps-gl has the same table (same output for any `n`).
 
 Unlike the qualitative palettes above (`office`/`tableau`/etc.), these are dispatched through a
 dedicated resampling function rather than `_circ_createPaletteColorScheme`'s contiguous-slice

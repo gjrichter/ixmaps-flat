@@ -933,7 +933,7 @@ $Log: mapscript.js,v $
     };
 
     // create instance here 
-    var thisversion = "1.0.21";
+    var thisversion = "1.0.22";
     map = new ixMap();
     map.version = thisversion;
     // and make global

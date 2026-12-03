@@ -163,6 +163,7 @@
 		colorSchemesA['viridis']	= "viridis,,,";
 		colorSchemesA['plasma']	= "plasma,,,";
 		colorSchemesA['magma']		= "magma,,,";
+		colorSchemesA['batlow']	= "batlow,,,";
 
 	__getThemeColorDef = function(szColor){
 		return colorSchemesA[szColor];
